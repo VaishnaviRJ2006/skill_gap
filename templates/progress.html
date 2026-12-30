@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% block title %}Learning Progress | SkillGapAI{% endblock %}
+
+{% block content %}
+<style>
+    .progress-page-header {
+        background: linear-gradient(135deg, #2563eb, #7e22ce);
+        color: #ffffff;
+        padding: 45px 0 65px;
+        margin-bottom: -35px;
+    }
+
+    .progress-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        opacity: 0.85;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .overall-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 28px 32px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        margin-bottom: 28px;
+    }
+
+    .overall-progress-track {
+        height: 14px;
+        background-color: #e5e7eb;
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .overall-progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #2563eb, #7e22ce);
+        border-radius: 999px;
+        transition: width 0.4s ease;
+    }
+
+    .week-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 24px 28px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+        margin-bottom: 24px;
+        border: 1px solid #eef2f7;
+    }
+
+    .week-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .week-badge {
+        background-color: #eef2ff;
+        color: #4f46e5;
+        font-weight: 600;
+        font-size: 13px;
+        padding: 6px 14px;
+        border-radius: 999px;
+    }
+
+    .task-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+        background-color: #f9fafb;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .task-row:last-child {
+        margin-bottom: 0;
+    }
+
+    .task-row:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .task-row.is-done {
+        background-color: #f0fdf4;
+        border-color: #bbf7d0;
+    }
+
+    .task-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: #111827;
+        margin-bottom: 3px;
+    }
+
+    .task-title.completed-task {
+        text-decoration: line-through;
+        color: #6b7280;
+    }
+
+    .task-status {
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+    .task-status.done-text {
+        color: #15803d;
+        font-weight: 500;
+    }
+
+    .empty-state-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 50px 30px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        text-align: center;
+    }
+
+    @media (max-width: 576px) {
+        .task-row {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<section class="progress-page-header">
+    <div class="container">
+        <span class="progress-eyebrow">Your Learning Journey</span>
+        <h1 class="fw-bold mb-1">Learning Progress</h1>
+        <p class="mb-0" style="opacity: 0.9;">Complete each task and move forward step by step.</p>
+    </div>
+</section>
+
+<div class="container pb-5">
+    {% set completed_count = tasks|selectattr('completed', 'equalto', 1)|list|length %}
+    {% set total_count = tasks|length %}
+    {% set percent = ((completed_count / total_count * 100)|round|int) if total_count else 0 %}
+
+    <!-- Overall Progress Card -->
+    <div class="overall-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="fw-bold mb-0">Overall Progress</h5>
+            <span class="fw-bold fs-5" style="color: #4f46e5;">{{ percent }}%</span>
+        </div>
+        <div class="overall-progress-track">
+            <div class="overall-progress-fill" style="width: {{ percent }}%;"></div>
+        </div>
+        <p class="text-muted mt-2 mb-0 small">
+            {{ completed_count }} of {{ total_count }} tasks completed
+        </p>
+    </div>
+
+    {% if grouped %}
+        {% for week, week_tasks in grouped.items()|sort %}
+        {% set week_done = week_tasks|selectattr('completed', 'equalto', 1)|list|length %}
+        <div class="week-card">
+            <div class="week-heading">
+                <div>
+                    <span class="progress-eyebrow text-primary mb-0" style="opacity: 1;">Your Roadmap</span>
+                    <h3 class="fw-bold mb-0">Week {{ week }}</h3>
+                </div>
+                <span class="week-badge">
+                    {{ week_done }} / {{ week_tasks|length }} completed
+                </span>
+            </div>
+
+            {% for task in week_tasks %}
+            <div class="task-row {% if task['completed'] %}is-done{% endif %}">
+                <div>
+                    <div class="task-title {% if task['completed'] %}completed-task{% endif %}">
+                        {{ task['task'] }}
+                    </div>
+                    <div class="task-status {% if task['completed'] %}done-text{% endif %}">
+                        {% if task['completed'] %}
+                            Completed — great job!
+                        {% else %}
+                            Pending – keep learning!
+                        {% endif %}
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ url_for('toggle_progress', task_id=task['id']) }}">
+                    <button type="submit" class="btn btn-sm rounded-pill px-3
+                        {% if task['completed'] %}btn-success{% else %}btn-outline-primary{% endif %}">
+                        {% if task['completed'] %}✓ Completed{% else %}Mark Complete{% endif %}
+                    </button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-state-card">
+            <h4 class="fw-bold mb-2">Your roadmap is waiting!</h4>
+            <p class="text-muted mb-4">Complete a skill analysis to generate your personalized learning tasks.</p>
+            <a href="{{ url_for('analyze') }}" class="btn btn-primary rounded-pill px-4 py-2">
+                Generate My Roadmap
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

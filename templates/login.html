@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Login | SkillGapAI{% endblock %}
+
+{% block content %}
+<style>
+    .auth-wrapper {
+        min-height: calc(100vh - 80px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 15px;
+    }
+
+    .auth-card-horizontal {
+        display: flex;
+        flex-direction: row;
+        width: 100%;
+        max-width: 850px;
+        background: #ffffff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+    }
+
+    .auth-left {
+        flex: 1;
+        background: linear-gradient(135deg, #2563eb, #7e22ce);
+        color: #ffffff;
+        padding: 50px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .auth-left .auth-logo {
+        width: 65px;
+        height: 65px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #ffffff;
+    }
+
+    .auth-right {
+        flex: 1.2;
+        padding: 50px 45px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .auth-footer {
+        margin-top: 25px;
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+    .auth-footer span {
+        font-weight: 600;
+        color: #4f46e5;
+    }
+
+    /* Stacks vertically on mobile screens */
+    @media (max-width: 768px) {
+        .auth-card-horizontal {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card-horizontal">
+        <!-- Left Side: Branding -->
+        <div class="auth-left">
+            <div class="auth-logo">S</div>
+            <h2 class="fw-bold">Welcome Back!</h2>
+            <p class="mb-0" style="opacity: 0.9;">
+                Login to continue your career journey with SkillGapAI.
+            </p>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div class="auth-right">
+            <h3 class="mb-4 fw-bold">Login</h3>
+
+            <form method="POST">
+                <label class="form-label">Email Address</label>
+                <input type="email" name="email" class="form-control mb-3"
+                    placeholder="Enter your email" required>
+
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control mb-4"
+                    placeholder="Enter your password" required>
+
+                <button class="btn btn-primary w-100 btn-lg">Login</button>
+            </form>
+
+            <p class="text-center mt-4 mb-0">
+                Don't have an account?
+                <a href="{{ url_for('register') }}">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Bottom Credit -->
+    <div class="auth-footer">
+        Created by <span>Vaishnavi RJ</span>
+    </div>
+</div>
+{% endblock %}

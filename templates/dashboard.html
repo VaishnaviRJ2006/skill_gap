@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+{% block title %}Dashboard | SkillGap AI{% endblock %}
+
+{% block content %}
+<section class="dashboard-section">
+    <div class="container">
+        <div class="dashboard-heading">
+            <div>
+                <span class="eyebrow">YOUR PERSONAL WORKSPACE</span>
+                <h1>Hello, {{ session.get('name') }} 👋</h1>
+                <p>Keep learning. Keep growing. Reach your career goals.</p>
+            </div>
+            <a href="{{ url_for('analyze') }}" class="btn btn-primary">
+                + New Analysis
+            </a>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Total Analyses</span>
+                    <h2>{{ analyses|length }}</h2>
+                    <small>Your career assessments</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Completed Tasks</span>
+                    <h2>{{ completed }}</h2>
+                    <small>Learning tasks finished</small>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <span>Learning Tasks</span>
+                    <h2>{{ total_tasks }}</h2>
+                    <small>Total roadmap tasks</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-3">
+            <div class="col-lg-7">
+                <div class="content-card h-100">
+                    <h4>Recent Skill Analysis</h4>
+                    {% if latest %}
+                    <div class="latest-result">
+                        <h5>{{ latest['target_role'] }}</h5>
+                        <div class="match-number">
+                            {{ latest['match_percentage'] }}%
+                        </div>
+                        <p>Current skill match</p>
+                        <a href="{{ url_for('analyze') }}"
+                           class="btn btn-outline-primary">
+                            Analyze Again
+                        </a>
+                    </div>
+                    {% else %}
+                    <p>You have not completed an analysis yet.</p>
+                    <a href="{{ url_for('analyze') }}" class="btn btn-primary">
+                        Start Your First Analysis
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="content-card h-100">
+                    <h4>Quick Actions</h4>
+                    <a class="action-link" href="{{ url_for('analyze') }}">
+                        <span>✦</span> Analyze my skills →
+                    </a>
+                    <a class="action-link" href="{{ url_for('projects') }}">
+                        <span>⌘</span> Explore projects →
+                    </a>
+                    <a class="action-link" href="{{ url_for('progress') }}">
+                        <span>◎</span> Track my progress →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card mt-4">
+            <h4>Analysis History</h4>
+            {% if analyses %}
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Career Role</th>
+                            <th>Match</th>
+                            <th>Analysis ID</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in analyses %}
+                        <tr>
+                            <td>{{ item['target_role'] }}</td>
+                            <td>{{ item['match_percentage'] }}%</td>
+                            <td>#{{ item['id'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted">Your analysis history will appear here.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

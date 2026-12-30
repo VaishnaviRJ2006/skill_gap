@@ -1,0 +1,67 @@
+
+sentence,label
+I know Python and SQL very well,strong
+I have good knowledge of Python programming,strong
+I am confident in Python and data analysis,strong
+I know Python, Pandas and NumPy,strong
+I have experience in Excel, SQL and Power BI,strong
+I can create dashboards using Power BI,strong
+I know machine learning and statistics,strong
+I have completed several data science projects,strong
+I have good knowledge of Java and OOP,strong
+I can develop websites using HTML CSS and JavaScript,strong
+I know SQL queries and database management,strong
+I have worked with Flask and REST APIs,strong
+I understand data structures and algorithms,strong
+I have experience in Git and GitHub,strong
+I know cloud computing and Docker basics,strong
+I have practical experience in data visualization,strong
+I can clean and preprocess datasets,strong
+I know Python and basic machine learning,strong
+I have built a student performance analysis project,strong
+I can work with MySQL and databases,strong
+I know Python but I need to improve SQL,moderate
+I know Excel but I do not know Power BI,moderate
+I understand Python but I am weak in statistics,moderate
+I know HTML and CSS but not JavaScript,moderate
+I know Java but I need to learn Spring Boot,moderate
+I know SQL but I have not learned database design,moderate
+I know Python but I have no machine learning experience,moderate
+I know basic programming but need data structures,moderate
+I have used Power BI but need dashboard practice,moderate
+I know Pandas but not NumPy,moderate
+I have basic knowledge of cloud computing,moderate
+I know Git but I have not used GitHub much,moderate
+I can write Python programs but struggle with projects,moderate
+I know MySQL but need to learn advanced SQL,moderate
+I have learned statistics but need practical experience,moderate
+I know Flask but need to understand APIs,moderate
+I have basic knowledge of machine learning algorithms,moderate
+I know Excel and need to learn Python,moderate
+I have started learning data analysis,moderate
+I understand programming but need more practice,moderate
+I am a complete beginner in programming,high
+I do not know Python or SQL,high
+I have never worked with data analysis,high
+I do not know machine learning,high
+I have no knowledge of statistics,high
+I am new to web development,high
+I do not know HTML CSS or JavaScript,high
+I have no programming experience,high
+I am not familiar with databases,high
+I do not know Excel or Power BI,high
+I have never created a software project,high
+I am a beginner in Java programming,high
+I do not understand data structures,high
+I have no experience with cloud computing,high
+I do not know Git or GitHub,high
+I have not learned Python programming yet,high
+I am unfamiliar with SQL queries,high
+I do not know how to build dashboards,high
+I have no practical coding experience,high
+I am starting my career in information technology,high
+I want to become a data analyst but know only basic Excel,moderate
+I want to become a software developer but do not know programming,high
+I want to become a data scientist and know Python SQL and statistics,strong
+I know Python but not Pandas or NumPy,moderate
+I have completed beginner programming courses but need projects,moderate
