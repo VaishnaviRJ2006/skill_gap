@@ -4,3 +4,4 @@ Flask-SQLAlchemy
 scikit-learn
 pandas
 joblib
+gunicorn
